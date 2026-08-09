@@ -1,0 +1,1 @@
+Temporary build support for the China 2026 visual guide.
