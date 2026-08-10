@@ -5,8 +5,7 @@ on:
       - china-guide-final
     paths:
       - '.github/workflows/build-china-guide.yml'
-      - 'generator/build_china_guide.py'
-      - 'generator/run_china_guide_slow.py'
+      - 'generator/build_china_guide_compact.py'
   pull_request:
     branches:
       - main
@@ -23,12 +22,13 @@ jobs:
       - name: Install dependencies
         run: pip install pillow requests
       - name: Render guide
-        run: python generator/run_china_guide_slow.py
+        run: python generator/build_china_guide_compact.py
       - name: Upload JPGs
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: missao-china-2026-final
           path: |
-            generated/*.jpg
-            generated/CREDITOS.txt
+            generated_compact/*.jpg
+            generated_compact/CREDITOS.txt
           if-no-files-found: error
