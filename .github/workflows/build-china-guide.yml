@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/build-china-guide.yml'
       - 'generator/build_china_guide.py'
+      - 'generator/run_china_guide_slow.py'
   pull_request:
     branches:
       - main
@@ -22,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: pip install pillow requests
       - name: Render guide
-        run: python generator/build_china_guide.py
+        run: python generator/run_china_guide_slow.py
       - name: Upload JPGs
         uses: actions/upload-artifact@v4
         with:
