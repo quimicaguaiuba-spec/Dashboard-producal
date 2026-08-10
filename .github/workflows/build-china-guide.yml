@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/build-china-guide.yml'
       - 'generator/build_china_guide.py'
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
