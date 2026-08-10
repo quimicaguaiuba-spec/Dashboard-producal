@@ -1,0 +1,34 @@
+name: build-china-guide
+on:
+  push:
+    branches:
+      - china-guide-final
+    paths:
+      - '.github/workflows/build-china-guide.yml'
+      - 'generator/build_china_guide_compact.py'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install pillow requests
+      - name: Render guide
+        run: python generator/build_china_guide_compact.py
+      - name: Upload JPGs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: missao-china-2026-final
+          path: |
+            generated_compact/*.jpg
+            generated_compact/CREDITOS.txt
+          if-no-files-found: error
